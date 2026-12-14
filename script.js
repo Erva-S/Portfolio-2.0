@@ -215,9 +215,28 @@ function setActiveNavLink(sectionId) {
   });
 }
 
-function closeMenu() {
-  if (primaryNav) primaryNav.classList.remove("is-open");
-  if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+const menuBackground = [...document.querySelectorAll('main, body > footer')];
+if (primaryNav) primaryNav.inert = true;
+
+function closeMenu({ restoreFocus = false } = {}) {
+  if (!primaryNav?.classList.contains("is-open")) return;
+  primaryNav.classList.remove("is-open");
+  primaryNav.inert = true;
+  navToggle.setAttribute("aria-expanded", "false");
+  navToggle.querySelector(".menu-label").textContent = "MENU";
+  menuBackground.forEach(element => { element.inert = false; });
+  unlockPageScroll();
+  if (restoreFocus) navToggle.focus({ preventScroll: true });
+}
+
+function openMenu() {
+  lockPageScroll();
+  menuBackground.forEach(element => { element.inert = true; });
+  primaryNav.inert = false;
+  primaryNav.classList.add("is-open");
+  navToggle.setAttribute("aria-expanded", "true");
+  navToggle.querySelector(".menu-label").textContent = "CLOSE";
+  navLinks[0]?.focus({ preventScroll: true });
 }
 
 /* --- Project Brief Modal Rendering --- */
@@ -329,6 +348,7 @@ function unlockPageScroll() {
 function openProject(id, { push = true, focus = true } = {}) {
   const project = projects[id];
   if (!project) return;
+  closeMenu();
 
   activeProjectId = id;
   detailFields(project);
@@ -481,9 +501,7 @@ if ("IntersectionObserver" in window && !reducedMotion) {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
-      } else if (entry.boundingClientRect.top > (window.innerHeight || 800)) {
-        // Allow repeated reveal when scrolling back up and down
-        entry.target.classList.remove("is-visible");
+        revealObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
@@ -491,18 +509,6 @@ if ("IntersectionObserver" in window && !reducedMotion) {
   revealElements.forEach((el) => revealObserver.observe(el));
 } else {
   revealElements.forEach((el) => el.classList.add("is-visible"));
-}
-
-/* --- Hero Interactive Object Disruption --- */
-const heroObject = document.querySelector("#hero-interactive-object");
-if (heroObject) {
-  heroObject.addEventListener("click", () => {
-    heroObject.animate([
-      { transform: "rotate(-3deg) scale(0.98)" },
-      { transform: "rotate(4deg) scale(1.02)" },
-      { transform: "rotate(-1deg) scale(1)" }
-    ], { duration: 350, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
-  });
 }
 
 /* --- Event Listeners Setup --- */
@@ -513,10 +519,33 @@ updateScrollChrome();
 // Navigation toggle
 if (navToggle) {
   navToggle.addEventListener("click", () => {
-    const isOpen = primaryNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
+    if (primaryNav.classList.contains("is-open")) closeMenu({ restoreFocus: true });
+    else openMenu();
   });
 }
+
+document.addEventListener("keydown", (event) => {
+  if (!primaryNav?.classList.contains("is-open")) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeMenu({ restoreFocus: true });
+  }
+  if (event.key === "Tab") {
+    const controls = [navToggle, ...primaryNav.querySelectorAll('a[href], button:not([disabled])')];
+    const current = controls.indexOf(document.activeElement);
+    if (event.shiftKey && current <= 0) {
+      event.preventDefault();
+      controls.at(-1).focus();
+    } else if (!event.shiftKey && (current === controls.length - 1 || current < 0)) {
+      event.preventDefault();
+      controls[0].focus();
+    }
+  }
+});
+
+header?.querySelectorAll('a:not([data-nav-link])').forEach(link => {
+  link.addEventListener("click", () => closeMenu());
+});
 
 // Nav links click
 navLinks.forEach((link) => {
@@ -528,6 +557,8 @@ navLinks.forEach((link) => {
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         e.preventDefault();
+        targetEl.setAttribute("tabindex", "-1");
+        targetEl.focus({ preventScroll: true });
         targetEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
         setActiveNavLink(targetId);
       }

@@ -10,9 +10,7 @@
     <meta property="og:type" content="website" />
     <title>Erva Savaliya — Building things for the web.</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/assets/fonts/saira-semi-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -26,17 +24,32 @@
           <span>ES / INDEX</span>
         </a>
 
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">
-          <span>MENU</span>
+        <div class="header-contact">
+          <a href="https://github.com/Erva-S" target="_blank" rel="noreferrer">GitHub</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://www.linkedin.com/in/erva-savaliya-4b945a378/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="header-email" href="mailto:erva.savaliya.20@gmail.com">erva.savaliya.20@gmail.com</a>
+        </div>
+        <a class="btn-brutalist header-cta" href="#connect">Start a conversation</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span class="menu-label">MENU</span><span class="menu-icon" aria-hidden="true"></span>
         </button>
 
         <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+          <div class="menu-link-list">
           <a href="#note" class="nav-link" data-nav-link>Note</a>
           <a href="#work" class="nav-link" data-nav-link>Work</a>
           <a href="#about" class="nav-link" data-nav-link>About</a>
           <a href="#proof" class="nav-link" data-nav-link>Proof</a>
           <a href="#build" class="nav-link" data-nav-link>Build</a>
           <a href="#connect" class="nav-link" data-nav-link>Connect</a>
+          </div>
+          <div class="menu-side">
+            <img src="/assets/previews/revora-dashboard.png" alt="Revora AI Meeting Assistant dashboard" width="600" height="400" />
+            <p class="menu-availability">OPEN FOR FREELANCE + COLLABORATIONS</p>
+            <a class="menu-email" href="mailto:erva.savaliya.20@gmail.com">erva.savaliya.20@gmail.com</a>
+            <div class="social-links"><a href="https://github.com/Erva-S" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/erva-savaliya-4b945a378/" target="_blank" rel="noreferrer">LinkedIn</a></div>
+          </div>
         </nav>
       </div>
     </header>
@@ -50,7 +63,7 @@
         </div>
 
         <h1 class="hero-name-heading reveal" id="hero-name">
-          ERVA SAVALIYA
+          <span class="hero-first-name">ERVA</span> SAVALIYA
         </h1>
 
         <div class="hero-split-grid">
@@ -58,11 +71,14 @@
             <h2 class="hero-headline">
               BUILDING THINGS FOR THE WEB.
             </h2>
-            <p class="hero-lead-text">
-              Thoughtful websites. Useful web applications. An ongoing experiment in making things work.
-            </p>
             <p class="hero-bio-text">
               I'm Erva, a CSE student and web developer who turns ideas into thoughtful websites and useful web applications. Open to freelance projects and collaborations, I enjoy building digital experiences that look great and work smoothly.
+            </p>
+          </div>
+
+          <div class="hero-support-col reveal">
+            <p class="hero-lead-text">
+              Thoughtful websites. Useful web applications. An ongoing experiment in making things work.
             </p>
             <div class="hero-actions-row">
               <a class="btn-brutalist" href="#work">Proof of work</a>
@@ -72,7 +88,14 @@
 
           <!-- Hero Object 001: Interactive Construction Object -->
           <div class="hero-interactive-object reveal" id="hero-interactive-object" title="Hover to disrupt">
-            <div class="hero-interactive-mark">{ ES }</div>
+            <div class="hero-interactive-mark" aria-hidden="true">{ ES }</div>
+            <div class="hero-project-fan">
+              <button class="fan-card" type="button" data-open-project="adhiraSih" aria-label="Open Adhira SIH project brief"><img src="/assets/previews/adhira-sih.png" alt="Adhira SIH scholarship application" width="190" height="260" /></button>
+              <button class="fan-card" type="button" data-open-project="shreedutta" aria-label="Open Shreedutta Clinic project brief"><img src="/assets/previews/shreedutta-clinic.png" alt="Shreedutta Clinic website" width="190" height="260" /></button>
+              <button class="fan-card" type="button" data-open-project="revora" aria-label="Open Revora project brief"><img src="/assets/previews/revora-dashboard.png" alt="Revora AI dashboard" width="190" height="260" fetchpriority="high" /></button>
+              <button class="fan-card" type="button" data-open-project="aethera" aria-label="Open Aethera project brief"><img src="/assets/previews/aethera-supplied.png" alt="Aethera journey workspace" width="190" height="260" /></button>
+              <button class="fan-card" type="button" data-open-project="adhiraTravel" aria-label="Open Adhira Travel project brief"><img src="/assets/previews/adhira-travel.png" alt="Adhira travel companion" width="190" height="260" /></button>
+            </div>
             <p class="hero-interactive-label">OBJECT_001 / HOVER TO DISRUPT</p>
           </div>
         </div>

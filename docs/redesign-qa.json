@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-14",
+  "browser": "Chrome via DevTools Protocol",
+  "main": {
+    "viewports": [
+      {
+        "width": 1920,
+        "client": 1905,
+        "scroll": 1905,
+        "overflow": [],
+        "heroOverlap": false
+      },
+      {
+        "width": 1440,
+        "client": 1425,
+        "scroll": 1425,
+        "overflow": [],
+        "heroOverlap": false
+      },
+      {
+        "width": 1280,
+        "client": 1265,
+        "scroll": 1265,
+        "overflow": [],
+        "heroOverlap": false
+      },
+      {
+        "width": 1024,
+        "client": 1009,
+        "scroll": 1009,
+        "overflow": [],
+        "heroOverlap": false
+      },
+      {
+        "width": 768,
+        "client": 753,
+        "scroll": 753,
+        "overflow": [],
+        "heroOverlap": false
+      },
+      {
+        "width": 390,
+        "client": 375,
+        "scroll": 375,
+        "overflow": [],
+        "heroOverlap": false
+      },
+      {
+        "width": 360,
+        "client": 345,
+        "scroll": 345,
+        "overflow": [],
+        "heroOverlap": false
+      }
+    ],
+    "checks": [
+      {
+        "name": "All original text, links, image/alt pairs and SEO metadata preserved",
+        "pass": true
+      },
+      {
+        "name": "Layout at 1920px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 1920px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 1920px",
+        "pass": true
+      },
+      {
+        "name": "Layout at 1440px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 1440px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 1440px",
+        "pass": true
+      },
+      {
+        "name": "Layout at 1280px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 1280px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 1280px",
+        "pass": true
+      },
+      {
+        "name": "Layout at 1024px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 1024px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 1024px",
+        "pass": true
+      },
+      {
+        "name": "Layout at 768px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 768px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 768px",
+        "pass": true
+      },
+      {
+        "name": "Layout at 390px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 390px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 390px",
+        "pass": true
+      },
+      {
+        "name": "Layout at 360px",
+        "pass": true
+      },
+      {
+        "name": "Menu opens and locks page at 360px",
+        "pass": true
+      },
+      {
+        "name": "Escape closes menu and restores focus at 360px",
+        "pass": true
+      },
+      {
+        "name": "All project images loaded",
+        "pass": true
+      },
+      {
+        "name": "Menu preserves scroll position",
+        "pass": true
+      },
+      {
+        "name": "Menu navigation closes and focuses destination",
+        "pass": true
+      },
+      {
+        "name": "Project brief revora",
+        "pass": true
+      },
+      {
+        "name": "Project brief shreedutta",
+        "pass": true
+      },
+      {
+        "name": "Project brief adhiraSih",
+        "pass": true
+      },
+      {
+        "name": "Project brief adhiraTravel",
+        "pass": true
+      },
+      {
+        "name": "Project brief aethera",
+        "pass": true
+      },
+      {
+        "name": "Next project updates hash and content",
+        "pass": true
+      },
+      {
+        "name": "Project inquiry populates contact context",
+        "pass": true
+      },
+      {
+        "name": "Empty form validation",
+        "pass": true
+      },
+      {
+        "name": "Mocked successful form response",
+        "pass": true
+      },
+      {
+        "name": "Mocked error response and retry state",
+        "pass": true
+      },
+      {
+        "name": "Deep-linked project opens",
+        "pass": true
+      },
+      {
+        "name": "Reduced motion disables animation and smooth scrolling",
+        "pass": true
+      },
+      {
+        "name": "No-JavaScript content and navigation visible",
+        "pass": true
+      },
+      {
+        "name": "No uncaught browser exceptions",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "preservation": {
+      "missing": [],
+      "links": [],
+      "images": [],
+      "meta": true
+    }
+  },
+  "final": [
+    {
+      "name": "Fresh project deep link",
+      "pass": true
+    },
+    {
+      "name": "Reverse Tab stays inside menu",
+      "pass": true
+    },
+    {
+      "name": "Forward Tab wraps to menu toggle",
+      "pass": true
+    },
+    {
+      "name": "build final layout 1920",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 1920",
+      "pass": true
+    },
+    {
+      "name": "build final layout 1440",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 1440",
+      "pass": true
+    },
+    {
+      "name": "build final layout 1280",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 1280",
+      "pass": true
+    },
+    {
+      "name": "build final layout 1024",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 1024",
+      "pass": true
+    },
+    {
+      "name": "build final layout 768",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 768",
+      "pass": true
+    },
+    {
+      "name": "build final layout 390",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 390",
+      "pass": true
+    },
+    {
+      "name": "build final layout 360",
+      "pass": true
+    },
+    {
+      "name": "connect final layout 360",
+      "pass": true
+    },
+    {
+      "name": "Touch opens mobile menu",
+      "pass": true
+    }
+  ],
+  "totalChecks": 57,
+  "passed": true
+}
