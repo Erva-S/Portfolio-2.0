@@ -234,7 +234,6 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   .header-cta { display: none; }
   .hero-section { width: 100%; margin-left: 0; }
   .hero-kicker-row { padding-right: 0; justify-content: flex-start; }
-  .hero-kicker-row > span:nth-child(2) { margin-left: 10%; }
   .hero-name-heading { font-size: 19vw; }
   .hero-split-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; text-align: center; }
   .hero-split-grid > * { min-width: 0; }
@@ -265,7 +264,6 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   .menu-side img { height: 190px; margin-bottom: 16px; }
   .menu-email { font-size: 24px; }
   .hero-section { padding-top: 24px; padding-bottom: 0; }
-  .hero-kicker-row > span:nth-child(2) { display: none; }
   .hero-kicker-row { font-size: 11px; max-width: 145px; min-height: 34px; }
   .hero-name-heading { margin: 8px 0 0; }
   .hero-availability-row > span:nth-child(2) { max-width: 170px; text-align: center; top: 20px; padding: 5px 10px; font-size: 10px; }
