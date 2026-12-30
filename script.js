@@ -84,6 +84,26 @@ const projects = {
       note: "Authentic deployed website capture"
     }
   },
+  portfolio: {
+    number: "03",
+    featured: true,
+    name: "Portfolio 2.0",
+    meta: "Editorial · web · interactive",
+    category: "Personal portfolio · live",
+    stack: "HTML · CSS · JavaScript · Vite · Forminit",
+    repo: "https://github.com/Erva-S/Portfolio-2.0",
+    summary: "An editorial personal portfolio designed around bold condensed typography, fast static delivery, and interactive project briefs — the site you are viewing right now.",
+    objective: "Present selected work, engineering focus, and contact channels in a distinctive, lightweight interface without heavy frontend frameworks.",
+    contribution: "Designed and implemented the responsive layout, custom motion reveals, accessible modal project briefs, and Forminit-powered contact form.",
+    decisions: "Built with semantic HTML, hand-authored CSS tokens, and vanilla JS bundled via Vite so the site stays fast, readable, and easy to evolve.",
+    result: "Live personal portfolio and public GitHub repository actively maintained as new work ships.",
+    preview: {
+      type: "image",
+      src: "/assets/previews/portfolio-preview.png",
+      alt: "Portfolio 2.0 editorial hero preview featuring the ERVA display heading and fanned project cards.",
+      note: "Authentic Portfolio 2.0 capture"
+    }
+  },
   adhiraSih: {
     number: "03",
     featured: true,
