@@ -91,12 +91,12 @@ export function mountMotion() {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const ribbon = document.querySelector(".ribbon-track span");
   // Keep wide screens filled while each repeat moves by one phrase pair.
-  const repeats = Array.from({ length: 4 }, () => {
+  const repeats = Array.from({ length: ribbon ? 4 : 0 }, () => {
     const copy = ribbon.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
     return copy;
   });
-  ribbon.after(...repeats);
+  ribbon?.after(...repeats);
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) entry.target.classList.add("is-visible");
@@ -112,10 +112,11 @@ export function mountMotion() {
     }
   });
   document.querySelectorAll(".archive-project-card").forEach(card => sizes.observe(card));
-  const stop = silk(document.querySelector(".silk"), motion);
+  const canvas = document.querySelector(".silk");
+  const stop = canvas && silk(canvas, motion);
   return () => {
     sizes.disconnect();
-    stop();
+    stop?.();
     observer.disconnect();
     repeats.forEach(copy => copy.remove());
   };

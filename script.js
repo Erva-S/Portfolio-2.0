@@ -227,7 +227,7 @@ function updateActiveNav() {
 function setActiveNavLink(sectionId) {
   navLinks.forEach((link) => {
     const href = link.getAttribute("href");
-    const matches = href === `#${sectionId}` || (sectionId === "work" && href === "#workbench") || (sectionId === "build" && href === "#work-with-me") || (sectionId === "connect" && href === "#contact");
+    const matches = href === `#${sectionId}` || (sectionId === "work" && href === "#workbench") || (sectionId === "build" && href === "#work-with-me") || (sectionId === "connect" && (href === "/contact.html" || href === "#inquiry-form"));
     link.classList.toggle("is-active", matches);
   });
 }
@@ -400,6 +400,7 @@ function projectIdFromLocation() {
 }
 
 function syncProjectFromLocation() {
+  if (!dialog) return;
   const id = projectIdFromLocation();
   if (id) {
     openProject(id, { push: false, focus: true });
@@ -469,6 +470,15 @@ async function submitInquiry(event) {
     setFormStatus("Could not verify submission. Please try again.", "error");
     return;
   }
+
+  // Include optional context in the existing Forminit message field.
+  const context = [];
+  for (const key of ["company", "website", "service", "budget"]) {
+    const value = fd.get(key)?.trim();
+    if (value) context.push(key[0].toUpperCase() + key.slice(1) + ": " + value);
+    fd.delete(key);
+  }
+  if (context.length) fd.set("fi-text-message", fd.get("fi-text-message") + "\n\n" + context.join("\n"));
 
   // Normalize curly apostrophes
   for (const k of ["fi-sender-fullName", "fi-sender-firstName", "fi-sender-lastName"]) {
@@ -610,12 +620,7 @@ if (dialog) {
     const inquiry = event.target.closest("[data-inquiry-project]");
     if (inquiry) {
       const projectId = inquiry.dataset.inquiryProject || activeProjectId;
-      setInquiryContext(projectId);
-      closeProject();
-      window.setTimeout(() => {
-        document.querySelector("#connect")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-        inquiryForm?.querySelector('input[name="fi-sender-fullName"]')?.focus();
-      }, reducedMotion ? 0 : 160);
+      window.location.assign("/contact.html?project=" + encodeURIComponent(projectId) + "#inquiry-form");
       return;
     }
     if (event.target === dialog) closeProject();
@@ -638,7 +643,8 @@ if (dialog) {
 window.addEventListener("popstate", syncProjectFromLocation);
 window.addEventListener("hashchange", syncProjectFromLocation);
 syncProjectFromLocation();
-setInquiryContext("");
+const reference = new URLSearchParams(location.search).get("project");
+if (projectKeys.includes(reference)) setInquiryContext(reference);
 
 // Forminit form submit and validation events
 if (inquiryForm) {
