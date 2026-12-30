@@ -370,7 +370,6 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   to { opacity: 1; translate: none; scale: 1; }
 }
 @keyframes ticker { to { translate: -100% 0; } }
-@keyframes illuminate { from { color: #936044; } to { color: var(--text-primary); } }
 @media (prefers-reduced-motion: no-preference) {
   .reveal.is-visible, .is-open .nav-link { animation: enter .8s var(--ease-editorial) backwards; }
   .hero-interactive-object.is-visible { --rise: 68px; animation-delay: .12s; }
@@ -385,9 +384,6 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   .nav-link::after { transition: transform .3s; }
   .nav-link:hover::after { transform: translate(4px,-4px); }
   main { translate: 0 var(--menu-height,0); transition: translate .5s var(--ease-editorial); }
-  @supports (animation-timeline: view()) {
-    .note-content-col h2.is-visible { animation: illuminate linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ribbon-track span { width: 100%; white-space: normal; line-height: 1.2; flex-direction: column; }
@@ -456,3 +452,8 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   .footer-columns nav:nth-child(n) { align-items: start; text-align: left; font-size: 16px; }
   .footer-base { flex-direction: column; align-items: start; font-size: 11px; }
 }
+
+/* Preserve the typography of the original heading or paragraph. */
+.scroll-reveal.portfolio-copy { display: block; margin: 0; }
+.portfolio-copy .scroll-reveal-text { font: inherit; }
+.portfolio-copy .scroll-reveal-word { max-width: 100%; }

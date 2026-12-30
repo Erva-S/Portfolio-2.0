@@ -10,6 +10,7 @@
     <meta property="og:type" content="website" />
     <title>Erva Savaliya — Building things for the web.</title>
     <link rel="preload" href="/assets/fonts/saira-semi-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -110,10 +111,10 @@
             <p class="section-label">02 / NOTE</p>
           </div>
           <div class="note-content-col">
-            <h2 class="section-heading-condensed section-heading-condensed--lime reveal" id="note-title">
+            <h2 class="section-heading-condensed section-heading-condensed--lime" id="note-title">
               STILL FIGURING IT OUT. THAT’S THE POINT.
             </h2>
-            <div class="note-statement-text reveal">
+            <div class="note-statement-text">
               <p>
                 I’m interested in the moment an idea becomes <em>something you can use.</em>
               </p>
@@ -130,7 +131,7 @@
 
       <!-- 03 — Work (Selected Experiments) -->
       <section class="portfolio-section work-section" id="work" aria-labelledby="work-title">
-        <div class="work-header-row reveal">
+        <div class="work-header-row">
           <span class="section-label" id="work-title">03 / WORKBENCH</span>
           <span>SELECTED PROJECTS [03]</span>
         </div>
@@ -249,7 +250,7 @@
       <!-- 04 — About -->
       <section class="portfolio-section about-section" id="about" aria-labelledby="about-title">
         <div class="about-split-grid">
-          <div class="about-identity-col reveal">
+          <div class="about-identity-col">
             <p class="section-label">04 / ABOUT</p>
             <h2 class="section-heading-condensed" id="about-title">
               HUMAN. NOT A FRAMEWORK.
@@ -280,7 +281,7 @@
 
       <!-- 05 — Proof -->
       <section class="portfolio-section proof-section" id="proof" aria-labelledby="proof-title">
-        <div class="proof-header-block reveal">
+        <div class="proof-header-block">
           <p class="section-label" id="proof-title">05 / PROOF — AN ARCHIVE OF SHOWING UP</p>
           <h2 class="section-heading-condensed">WHAT THE TRAJECTORY LOOKS LIKE NOW.</h2>
           <p class="proof-lead-copy">A compact record of showing up — real interfaces, competitive sprints, collegiate milestones, and cybersecurity learning in progress.</p>
@@ -289,7 +290,7 @@
         <div class="proof-records-group proof-records-group--milestones">
           <p class="proof-group-label reveal">ACADEMIC & SYSTEMS TRAJECTORY [03]</p>
 
-          <div class="proof-record-row reveal">
+          <div class="proof-record-row">
             <span class="proof-record-label">001 / NOW</span>
             <div class="proof-record-main">
               <div class="proof-record-head">
@@ -300,7 +301,7 @@
             </div>
           </div>
 
-          <div class="proof-record-row reveal">
+          <div class="proof-record-row">
             <span class="proof-record-label">002 / FOCUS</span>
             <div class="proof-record-main">
               <div class="proof-record-head">
@@ -311,7 +312,7 @@
             </div>
           </div>
 
-          <div class="proof-record-row reveal">
+          <div class="proof-record-row">
             <span class="proof-record-label">003 / EXPLORE</span>
             <div class="proof-record-main">
               <div class="proof-record-head">
@@ -329,7 +330,7 @@
         <span id="work-with-me" class="section-anchor" aria-hidden="true"></span>
         <p class="section-label reveal" id="build-title">06 / BUILD — CURRENT OPERATING SYSTEM</p>
 
-        <div class="build-heading-grid reveal">
+        <div class="build-heading-grid">
           <h2 class="section-heading-condensed" id="build-heading">
             WHAT I CAN BUILD FOR YOU.
           </h2>
@@ -340,7 +341,7 @@
 
         <div class="build-services-list" aria-label="What I can build">
           <!-- Service 01 -->
-          <div id="website-development" class="build-service-row reveal">
+          <div id="website-development" class="build-service-row">
             <span class="build-service-num">01</span>
             <div class="build-service-body">
               <h3 class="build-service-title">WEBSITE DEVELOPMENT</h3>
@@ -352,7 +353,7 @@
           </div>
 
           <!-- Service 02 -->
-          <div id="frontend-development" class="build-service-row reveal">
+          <div id="frontend-development" class="build-service-row">
             <span class="build-service-num">02</span>
             <div class="build-service-body">
               <h3 class="build-service-title">FRONTEND DEVELOPMENT</h3>
@@ -364,7 +365,7 @@
           </div>
 
           <!-- Service 03 -->
-          <div id="web-applications" class="build-service-row reveal">
+          <div id="web-applications" class="build-service-row">
             <span class="build-service-num">03</span>
             <div class="build-service-body">
               <h3 class="build-service-title">WEB APPLICATIONS</h3>
@@ -387,7 +388,7 @@
 
     <footer class="contact-footer" id="connect">
       <div class="footer-panel">
-        <div class="footer-invite reveal">
+        <div class="footer-invite">
           <h2 class="connect-heading">GOT SOMETHING WORTH BUILDING?</h2>
           <a class="contact-cta" href="/contact.html"><span>Contact Me Now</span></a>
         </div>
@@ -466,5 +467,6 @@
 
     <script type="module" src="script.js"></script>
     <script type="module" src="/components/hero.jsx"></script>
+    <script type="module" src="/components/portfolio-reveals.jsx"></script>
   </body>
 </html>

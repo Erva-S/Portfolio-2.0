@@ -26,4 +26,12 @@ hero.render(
   />
 );
 
-if (import.meta.hot) import.meta.hot.dispose(() => hero.unmount());
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => hero.unmount());
+  import.meta.hot.on("portfolio:updated", version => {
+    const path = "/assets/previews/portfolio-preview.png";
+    document.querySelectorAll("img").forEach(img => {
+      if (new URL(img.src).pathname === path) img.src = path + "?v=" + version;
+    });
+  });
+}
