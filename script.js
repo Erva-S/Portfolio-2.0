@@ -45,7 +45,6 @@ let previousHistoryScrollRestoration = "auto";
 /* --- Projects Catalog --- */
 const projects = {
   revora: {
-    number: "01",
     featured: true,
     name: "Revora AI Meeting Assistant",
     meta: "AI · meetings · context",
@@ -65,7 +64,6 @@ const projects = {
     }
   },
   shreedutta: {
-    number: "02",
     featured: true,
     name: "Shreedutta Clinic",
     meta: "MERN · clinic platform",
@@ -84,8 +82,52 @@ const projects = {
       note: "Authentic deployed website capture"
     }
   },
+  archly: {
+    featured: true,
+    name: "Archly",
+    meta: "Full-stack web application",
+    category: "AI / Developer Tools",
+    tagline: "See the structure behind your code.",
+    stack: "React, TypeScript, Node.js, Express, Supabase and Gemini",
+    repo: "https://github.com/Erva-S/Archly",
+    live: "https://archly-chi.vercel.app/",
+    summary: "Explore an unfamiliar GitHub repository through its entry points, file dependencies and language breakdown. Ask questions about the code and follow citations back to the source.",
+    objective: "Help developers find where to start reading a codebase and see which files a change might affect.",
+    contribution: "Built the repository import pipeline, interactive architecture explorer and AI assistant.",
+    decisions: "Archly indexes source files and maps imports to files in the repository. The assistant retrieves relevant excerpts and checks cited paths and line ranges against them.",
+    result: "Select a file to trace its dependencies, explore downstream changes or ask Gemini to explain its role.",
+    preview: {
+      type: "image",
+      src: "/assets/previews/archly-cover.webp",
+      alt: "Archly overview of expressjs/express showing its file tree, languages, entry point and key modules",
+      note: "Repository overview",
+      label: "expressjs/express"
+    },
+    screens: [
+      {
+        note: "Architecture",
+        src: "/assets/previews/archly-architecture.webp",
+        alt: "Archly architecture map grouping Express files by directory and connecting their imports"
+      },
+      {
+        note: "Dependencies",
+        src: "/assets/previews/archly-dependencies.webp",
+        alt: "Imports and dependents for lib/application.js selected in the Express architecture graph"
+      },
+      {
+        note: "AI analysis",
+        src: "/assets/previews/archly-ai-analysis.webp",
+        alt: "Archly assistant explaining Express request handling with citations to lib/express.js and lib/application.js"
+      },
+      {
+        note: "Homepage",
+        label: "Archly",
+        src: "/assets/previews/archly-homepage.webp",
+        alt: "Archly homepage introducing the architecture explorer"
+      }
+    ]
+  },
   portfolio: {
-    number: "03",
     featured: true,
     name: "Portfolio 2.0",
     meta: "Editorial · web · interactive",
@@ -105,7 +147,6 @@ const projects = {
     }
   },
   adhiraSih: {
-    number: "03",
     featured: true,
     name: "Adhira — SIH Project",
     meta: "Flutter · SIH 2026",
@@ -124,7 +165,6 @@ const projects = {
     }
   },
   adhiraTravel: {
-    number: "04",
     featured: true,
     name: "Adhira — Travel Companion",
     meta: "Travel discovery · SERP hackathon",
@@ -143,7 +183,6 @@ const projects = {
     }
   },
   aethera: {
-    number: "05",
     featured: true,
     name: "Aethera — Travel Platform",
     meta: "React · travel platform",
@@ -165,6 +204,39 @@ const projects = {
 };
 
 const projectKeys = Object.keys(projects);
+const twoDigits = value => String(value).padStart(2, "0");
+
+// Reuse the archive card markup before scroll and reveal observers mount.
+const archive = document.querySelector(".projects-archive-list");
+if (archive) {
+  const project = projects.archly;
+  const card = archive.querySelector(".archive-project-card").cloneNode(true);
+  card.id = "project-card-archly";
+  card.querySelector(".archive-card-num").textContent = project.category;
+  card.querySelector(".archive-card-title").textContent = project.name;
+  const summary = card.querySelector(".archive-card-summary");
+  const tagline = document.createElement("strong");
+  tagline.textContent = project.tagline;
+  summary.replaceChildren(tagline, " ", project.summary);
+  card.querySelectorAll("[data-open-project]").forEach(el => el.dataset.openProject = "archly");
+  card.querySelector(".archive-card-preview").setAttribute("aria-label", "Open Archly project brief");
+  card.querySelector(".dashboard-window-title").textContent = project.name + " // " + project.meta;
+  const image = card.querySelector(".dashboard-window-screen img");
+  image.src = project.preview.src;
+  image.alt = project.preview.alt;
+  card.querySelector(".archive-preview-caption span:first-child").textContent = project.preview.note;
+  card.querySelector(".archive-preview-caption span:last-child").textContent = project.stack;
+  const actions = card.querySelector(".archive-card-actions");
+  actions.querySelectorAll("a").forEach(link => link.remove());
+  actions.insertAdjacentHTML("afterbegin", destinationLinks(project, "btn-brutalist btn-brutalist--outline").join(""));
+  archive.querySelector("#project-card-portfolio").before(card);
+  const cards = archive.querySelectorAll(".archive-project-card");
+  document.querySelector("#project-count").textContent = twoDigits(cards.length);
+  cards.forEach((item, index) => {
+    const label = item.querySelector(".archive-card-num");
+    label.textContent = twoDigits(index + 1) + " / " + label.textContent.replace(/^\d+ \/ /, "");
+  });
+}
 
 /* --- Scroll Progress & Active Navigation Tracking --- */
 const sectionTargets = [
@@ -273,7 +345,7 @@ function renderPreview(target, project) {
             <span></span><span></span><span></span>
           </div>
           <span class="mockup-label">${preview.note || project.name}</span>
-          <span class="mockup-resolution">${isPortrait ? "MOBILE INTERFACE" : "AUTHENTIC DASHBOARD"}</span>
+          <span class="mockup-resolution">${isPortrait ? "MOBILE INTERFACE" : preview.label || "AUTHENTIC DASHBOARD"}</span>
         </div>
         <div class="dialog-mockup-screen">
           <img src="${preview.src}" alt="${preview.alt || project.name}" loading="eager" />
@@ -285,6 +357,30 @@ function renderPreview(target, project) {
       </div>
     `;
     const img = target.querySelector("img");
+    if (project.screens?.length) {
+      const choices = document.createElement("div");
+      choices.className = "preview-choices";
+      choices.setAttribute("role", "group");
+      choices.setAttribute("aria-label", "Project screenshots");
+      const link = target.querySelector(".dialog-full-img-link");
+      const label = target.querySelector(".mockup-label");
+      for (const screen of [preview, ...project.screens]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = screen.note;
+        button.setAttribute("aria-pressed", String(screen === preview));
+        button.addEventListener("click", () => {
+          img.src = screen.src;
+          img.alt = screen.alt;
+          link.href = screen.src;
+          target.querySelector(".mockup-resolution").textContent = screen.label || preview.label;
+          label.textContent = screen.note;
+          for (const item of choices.children) item.setAttribute("aria-pressed", String(item === button));
+        });
+        choices.append(button);
+      }
+      target.querySelector(".dialog-mockup-screen").after(choices);
+    }
     img.addEventListener("error", () => {
       target.className = "dialog-art project-preview--fallback";
       target.innerHTML = `<div class="project-preview-fallback"><span>PREVIEW UNAVAILABLE</span><strong>${preview.note || project.name}</strong><small>${project.name} is represented by its technical brief and architecture records.</small></div>`;
@@ -297,9 +393,10 @@ function renderPreview(target, project) {
 }
 
 function destinationLinks(project, className) {
+  const compact = project.live && project.repo;
   const links = [];
-  if (project.live) links.push(`<a class="${className}" href="${project.live}" target="_blank" rel="noreferrer">Open Live Link</a>`);
-  if (project.repo) links.push(`<a class="${className}" href="${project.repo}" target="_blank" rel="noreferrer">View Repository</a>`);
+  if (project.live) links.push(`<a class="${className}" href="${project.live}" target="_blank" rel="noreferrer">${compact ? 'Live demo' : 'Open Live Link'}</a>`);
+  if (project.repo) links.push(`<a class="${className}" href="${project.repo}" target="_blank" rel="noreferrer">${compact ? 'GitHub' : 'View Repository'}</a>`);
   return links;
 }
 
@@ -321,9 +418,9 @@ function detailFields(project) {
   const decEl = document.querySelector("#detail-decisions");
   const resEl = document.querySelector("#detail-result");
 
-  if (numEl) numEl.textContent = project.number;
+  if (numEl) numEl.textContent = twoDigits(projectKeys.indexOf(activeProjectId) + 1);
   if (titleEl) titleEl.textContent = project.name;
-  if (summaryEl) summaryEl.textContent = project.summary;
+  if (summaryEl) summaryEl.textContent = [project.tagline, project.summary].filter(Boolean).join(" ");
   if (objEl) objEl.textContent = project.objective;
   if (contEl) contEl.textContent = project.contribution;
   if (decEl) decEl.textContent = `${project.decisions} Stack: ${project.stack}.`;
@@ -389,9 +486,10 @@ function closeProject() {
 }
 
 function cycleProject(direction) {
-  const currentIndex = projectKeys.indexOf(activeProjectId);
-  const nextIndex = (currentIndex + direction + projectKeys.length) % projectKeys.length;
-  openProject(projectKeys[nextIndex]);
+  const selected = [...document.querySelectorAll(".archive-card-preview")].map(el => el.dataset.openProject);
+  const keys = selected.includes(activeProjectId) ? selected : projectKeys;
+  const nextIndex = (keys.indexOf(activeProjectId) + direction + keys.length) % keys.length;
+  openProject(keys[nextIndex]);
 }
 
 function projectIdFromLocation() {
