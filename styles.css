@@ -159,7 +159,7 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
 .archive-preview-caption { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 0; color: var(--text-muted); font-size: 10px; letter-spacing: .05em; }
 
 /* Records and capabilities follow the reference's numbered service rows. */
-.build-section {
+.about-section, .build-section {
   --bg-primary: #f0dd8d;
   --bg-secondary: #e8d27f;
   --text-primary: #5a0c14;
@@ -169,7 +169,7 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   isolation: isolate;
   color: var(--text-primary);
 }
-.build-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg-primary); box-shadow: 0 0 0 100vmax var(--bg-primary); clip-path: inset(0 -100vmax); }
+.about-section::before, .build-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg-primary); box-shadow: 0 0 0 100vmax var(--bg-primary); clip-path: inset(0 -100vmax); }
 .build-section .btn-brutalist:hover { background: #741924; }
 .proof-header-block { max-width: 900px; margin-bottom: 48px; }
 .proof-lead-copy, .build-lead-text { color: var(--text-muted); font-size: 18px; max-width: 620px; }
