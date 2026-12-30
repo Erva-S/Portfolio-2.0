@@ -1,3 +1,4 @@
+import { mountMotion } from "./motion.js";
 import { Forminit } from "forminit";
 
 const doc = document.documentElement;
@@ -5,7 +6,6 @@ doc.classList.add("js");
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const header = document.querySelector("[data-header]");
-const progress = document.querySelector(".scroll-progress");
 const navToggle = document.querySelector("#nav-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 const navLinks = [...document.querySelectorAll("[data-nav-link]")];
@@ -38,7 +38,7 @@ let closingFromHistory = false;
 let navigationHasStarted = false;
 const initialScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 let lockedScrollY = 0;
-const bodyLockStyles = { position: "", top: "", width: "", overflow: "" };
+let previousOverflow = "";
 let previousScrollBehavior = "";
 let previousHistoryScrollRestoration = "auto";
 
@@ -158,9 +158,6 @@ const sectionTargets = [
 
 function updateScrollChrome() {
   const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const amount = scrollable > 0 ? (scrollY / scrollable) * 100 : 0;
-  if (progress) progress.style.width = `${amount}%`;
 
   // Only start marking navigation active after the user has begun scrolling (prompt req 5)
   if (!navigationHasStarted && Math.abs(scrollY - initialScrollY) > 20) {
@@ -221,6 +218,7 @@ if (primaryNav) primaryNav.inert = true;
 function closeMenu({ restoreFocus = false } = {}) {
   if (!primaryNav?.classList.contains("is-open")) return;
   primaryNav.classList.remove("is-open");
+  doc.style.removeProperty("--menu-height");
   primaryNav.inert = true;
   navToggle.setAttribute("aria-expanded", "false");
   navToggle.querySelector(".menu-label").textContent = "MENU";
@@ -234,6 +232,7 @@ function openMenu() {
   menuBackground.forEach(element => { element.inert = true; });
   primaryNav.inert = false;
   primaryNav.classList.add("is-open");
+  doc.style.setProperty("--menu-height", primaryNav.offsetHeight + "px");
   navToggle.setAttribute("aria-expanded", "true");
   navToggle.querySelector(".menu-label").textContent = "CLOSE";
   navLinks[0]?.focus({ preventScroll: true });
@@ -317,18 +316,13 @@ function detailFields(project) {
 function lockPageScroll() {
   if (document.body.classList.contains("modal-open")) return;
   lockedScrollY = window.scrollY;
-  bodyLockStyles.position = document.body.style.position;
-  bodyLockStyles.top = document.body.style.top;
-  bodyLockStyles.width = document.body.style.width;
-  bodyLockStyles.overflow = document.body.style.overflow;
+  previousOverflow = doc.style.overflow;
   previousScrollBehavior = doc.style.scrollBehavior;
   previousHistoryScrollRestoration = window.history.scrollRestoration;
   doc.style.scrollBehavior = "auto";
   window.history.scrollRestoration = "manual";
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${lockedScrollY}px`;
-  document.body.style.width = "100%";
-  document.body.style.overflow = "hidden";
+  doc.classList.toggle("reserve-scrollbar", window.innerWidth > doc.clientWidth);
+  doc.style.overflow = "hidden";
   document.body.classList.add("modal-open");
 }
 
@@ -336,10 +330,8 @@ function unlockPageScroll() {
   if (!document.body.classList.contains("modal-open")) return;
   const restoreY = lockedScrollY;
   document.body.classList.remove("modal-open");
-  document.body.style.position = bodyLockStyles.position;
-  document.body.style.top = bodyLockStyles.top;
-  document.body.style.width = bodyLockStyles.width;
-  document.body.style.overflow = bodyLockStyles.overflow;
+  doc.style.overflow = previousOverflow;
+  doc.classList.remove("reserve-scrollbar");
   window.scrollTo({ left: 0, top: restoreY, behavior: "auto" });
   doc.style.scrollBehavior = previousScrollBehavior;
   window.history.scrollRestoration = previousHistoryScrollRestoration;
@@ -493,23 +485,8 @@ async function submitInquiry(event) {
   }
 }
 
-/* --- Scroll Entrance Reveals (IntersectionObserver) --- */
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window && !reducedMotion) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
-
-  revealElements.forEach((el) => revealObserver.observe(el));
-} else {
-  revealElements.forEach((el) => el.classList.add("is-visible"));
-}
+const disposeMotion = mountMotion();
+if (import.meta.hot) import.meta.hot.dispose(disposeMotion);
 
 /* --- Event Listeners Setup --- */
 window.addEventListener("scroll", updateScrollChrome, { passive: true });
@@ -559,7 +536,11 @@ navLinks.forEach((link) => {
         e.preventDefault();
         targetEl.setAttribute("tabindex", "-1");
         targetEl.focus({ preventScroll: true });
-        targetEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        // Both rectangles include the menu translation while it retracts.
+        const main = targetEl.closest("main");
+        const top = targetEl.getBoundingClientRect().top - main.getBoundingClientRect().top
+          + main.offsetTop - header.offsetHeight - 24;
+        window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
         setActiveNavLink(targetId);
       }
     }

@@ -9,19 +9,17 @@
     <meta property="og:description" content="A living index of real projects, technical experiments, and work in progress by Erva Savaliya." />
     <meta property="og:type" content="website" />
     <title>Erva Savaliya — Building things for the web.</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/assets/fonts/saira-semi-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Header & Compact Navigation (Identity & Navigation) -->
     <header class="site-header" data-header>
       <div class="nav-container">
         <a class="nav-brand" href="#top" aria-label="Erva Savaliya home">
-          <span>ES / INDEX</span>
+          <span>ES</span>
         </a>
 
         <div class="header-contact">
@@ -45,7 +43,7 @@
           <a href="#connect" class="nav-link" data-nav-link>Connect</a>
           </div>
           <div class="menu-side">
-            <img src="/assets/previews/revora-dashboard.png" alt="Revora AI Meeting Assistant dashboard" width="600" height="400" />
+            <img src="/assets/previews/shreedutta-clinic.png" alt="Shreedutta Clinic website" width="600" height="400" />
             <p class="menu-availability">OPEN FOR FREELANCE + COLLABORATIONS</p>
             <a class="menu-email" href="mailto:erva.savaliya.20@gmail.com">erva.savaliya.20@gmail.com</a>
             <div class="social-links"><a href="https://github.com/Erva-S" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/erva-savaliya-4b945a378/" target="_blank" rel="noreferrer">LinkedIn</a></div>
@@ -57,13 +55,14 @@
     <main id="main" class="site-shell">
       <!-- 01 — Digital Playground / Hero -->
       <section class="portfolio-section hero-section" id="top" aria-labelledby="hero-name">
+        <canvas class="silk" aria-hidden="true"></canvas>
         <div class="hero-kicker-row reveal">
           <span>CSE STUDENT / WEB DEVELOPER</span>
           <span>CSPIT, CHARUSAT</span>
         </div>
 
         <h1 class="hero-name-heading reveal" id="hero-name">
-          <span class="hero-first-name">ERVA</span> SAVALIYA
+          <span class="hero-first-name">ERVA</span>
         </h1>
 
         <div class="hero-split-grid">
@@ -87,24 +86,20 @@
           </div>
 
           <!-- Hero Object 001: Interactive Construction Object -->
-          <div class="hero-interactive-object reveal" id="hero-interactive-object" title="Hover to disrupt">
+          <div class="hero-interactive-object reveal" id="hero-interactive-object">
             <div class="hero-interactive-mark" aria-hidden="true">{ ES }</div>
             <div class="hero-project-fan">
-              <button class="fan-card" type="button" data-open-project="adhiraSih" aria-label="Open Adhira SIH project brief"><img src="/assets/previews/adhira-sih.png" alt="Adhira SIH scholarship application" width="190" height="260" /></button>
-              <button class="fan-card" type="button" data-open-project="shreedutta" aria-label="Open Shreedutta Clinic project brief"><img src="/assets/previews/shreedutta-clinic.png" alt="Shreedutta Clinic website" width="190" height="260" /></button>
               <button class="fan-card" type="button" data-open-project="revora" aria-label="Open Revora project brief"><img src="/assets/previews/revora-dashboard.png" alt="Revora AI dashboard" width="190" height="260" fetchpriority="high" /></button>
-              <button class="fan-card" type="button" data-open-project="aethera" aria-label="Open Aethera project brief"><img src="/assets/previews/aethera-supplied.png" alt="Aethera journey workspace" width="190" height="260" /></button>
-              <button class="fan-card" type="button" data-open-project="adhiraTravel" aria-label="Open Adhira Travel project brief"><img src="/assets/previews/adhira-travel.png" alt="Adhira travel companion" width="190" height="260" /></button>
+              <button class="fan-card" type="button" data-open-project="shreedutta" aria-label="Open Shreedutta Clinic project brief"><img src="/assets/previews/shreedutta-clinic.png" alt="Shreedutta Clinic website" width="190" height="260" /></button>
             </div>
-            <p class="hero-interactive-label">OBJECT_001 / HOVER TO DISRUPT</p>
           </div>
         </div>
 
         <!-- Availability Signal -->
-        <div class="hero-availability-row reveal">
+        <div class="hero-availability-row">
           <span class="availability-dot-pulse" aria-hidden="true"></span>
           <span>OPEN FOR FREELANCE + COLLABORATIONS</span>
-          <span class="availability-tagline">ACADEMICALLY BUSY. PROFESSIONALLY AVAILABLE.</span>
+          <span class="availability-tagline"><span class="ribbon-track"><span><b>ACADEMICALLY BUSY.</b> <i aria-hidden="true"></i> <b>PROFESSIONALLY AVAILABLE.</b></span></span></span>
         </div>
       </section>
 
@@ -137,12 +132,12 @@
       <section class="portfolio-section work-section" id="work" aria-labelledby="work-title">
         <div class="work-header-row reveal">
           <span class="section-label" id="work-title">03 / WORKBENCH</span>
-          <span>SELECTED PROJECTS [05]</span>
+          <span>SELECTED PROJECTS [02]</span>
         </div>
 
         <div class="projects-archive-list">
           <!-- 01: Company Project — Revora -->
-          <div class="archive-project-card reveal" id="project-card-revora">
+          <div class="archive-project-card" id="project-card-revora">
             <div class="archive-card-split">
               <div class="archive-card-left">
                 <div class="archive-card-head">
@@ -151,13 +146,6 @@
                   <p class="archive-card-summary">
                     An AI-powered meeting assistant that turns conversations into transcripts, summaries, action items, and durable project context. Exploring a more thoughtful way to work with conversations.
                   </p>
-                </div>
-                <div class="archive-card-details">
-                  <p class="project-card-detail"><strong>OBJECTIVE:</strong> Capture meeting information and carry decisions, open tasks, and relevant context forward across project conversations.</p>
-                  <p class="project-card-detail"><strong>IMPLEMENTATION:</strong> The product combines Google Meet bot capture, MeetingBaaS recording and transcript workflows, ElevenLabs transcription, and Gemini-generated meeting follow-ups.</p>
-                  <p class="project-card-detail"><strong>DIRECTION:</strong> Project-based organization keeps past decisions, action items, and meeting context available instead of isolating every conversation as a one-off record.</p>
-                  <p class="project-card-detail"><strong>RESULT:</strong> Public repository available; open-source AI meeting assistant workflows and integrations.</p>
-                  <p class="project-card-stack"><strong>STACK:</strong> MeetingBaaS · ElevenLabs · Gemini</p>
                 </div>
                 <div class="archive-card-actions">
                   <a class="btn-brutalist btn-brutalist--outline" href="https://github.com/Erva-S/revora-ai" target="_blank" rel="noreferrer">View Repository</a>
@@ -185,7 +173,7 @@
           </div>
 
           <!-- 02: Client Work — Shreedutta Clinic -->
-          <div class="archive-project-card reveal" id="project-card-clinic">
+          <div class="archive-project-card" id="project-card-clinic">
             <div class="archive-card-split">
               <div class="archive-card-left">
                 <div class="archive-card-head">
@@ -194,13 +182,6 @@
                   <p class="archive-card-summary">
                     A deployed MERN clinic platform for cardiology consultation, diagnostics, and appointment management. Built and deployed the responsive clinic website and its appointment-focused patient experience for a live client project.
                   </p>
-                </div>
-                <div class="archive-card-details">
-                  <p class="project-card-detail"><strong>OBJECTIVE:</strong> Give the clinic a clear public presence while supporting appointment workflows and role-based dashboards for clinic operations.</p>
-                  <p class="project-card-detail"><strong>IMPLEMENTATION:</strong> Built and deployed the responsive clinic website and its appointment-focused patient experience for a live client project.</p>
-                  <p class="project-card-detail"><strong>DIRECTION:</strong> The interface leads with essential care information, direct appointment access, and a calm responsive layout that keeps the clinic easy to navigate.</p>
-                  <p class="project-card-detail"><strong>RESULT:</strong> Deployed clinic website with appointment management and role-based clinic dashboards.</p>
-                  <p class="project-card-stack"><strong>STACK:</strong> MongoDB · Express.js · React · Node.js · Tailwind CSS</p>
                 </div>
                 <div class="archive-card-actions">
                   <a class="btn-brutalist btn-brutalist--outline" href="https://shreeduttaclinic.com/" target="_blank" rel="noreferrer">Open Live Link</a>
@@ -221,143 +202,6 @@
                   <div class="archive-preview-caption">
                     <span>VERIFIED DEPLOYED WEBSITE</span>
                     <span>SHREEDUTTACLINIC.COM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hackathon Projects Group -->
-          <div class="hackathon-group-header reveal">
-            <p class="archive-header">HACKATHON PROJECTS [03]</p>
-          </div>
-
-          <!-- 03: Hackathon Project — Adhira SIH Project -->
-          <div class="archive-project-card reveal" id="project-card-sih">
-            <div class="archive-card-split">
-              <div class="archive-card-left">
-                <div class="archive-card-head">
-                  <span class="archive-card-num">03 / HACKATHON PROJECT · SMART INDIA HACKATHON 2026</span>
-                  <h3 class="archive-card-title">Adhira — SIH Project</h3>
-                  <p class="archive-card-summary">
-                    A mobile scholarship platform that brings scheme discovery, guided applications, document readiness, tracking, and assistance into one student workflow.
-                  </p>
-                </div>
-                <div class="archive-card-details">
-                  <p class="project-card-detail"><strong>OBJECTIVE:</strong> Reduce fragmentation in scholarship applications for Scheduled Tribe students through a guided mobile experience.</p>
-                  <p class="project-card-detail"><strong>IMPLEMENTATION:</strong> The application brings together scholarship discovery, document management, application tracking, notifications, and the JAGO assistant.</p>
-                  <p class="project-card-detail"><strong>DIRECTION:</strong> A staged application flow and project-specific guidance keep complex scholarship requirements understandable on a mobile device.</p>
-                  <p class="project-card-detail"><strong>RESULT:</strong> No public repository or deployment is displayed for this private project.</p>
-                  <p class="project-card-stack"><strong>STACK:</strong> Flutter · Dart · Firebase · Gemini</p>
-                </div>
-                <div class="archive-card-actions">
-                  <button class="btn-brutalist btn-brutalist--lime" type="button" data-open-project="adhiraSih">Open brief</button>
-                </div>
-              </div>
-              <div class="archive-card-right">
-                <div class="archive-card-preview" data-open-project="adhiraSih" role="button" tabindex="0" aria-label="Open Adhira SIH project brief and view mobile interface">
-                  <div class="dashboard-window-frame">
-                    <div class="dashboard-window-bar">
-                      <div class="dashboard-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                      <span class="dashboard-window-title">ADHIRA SIH // MINISTRY OF TRIBAL AFFAIRS</span>
-                    </div>
-                    <div class="dashboard-window-screen dashboard-window-screen--mobile">
-                      <div class="mobile-phone-frame">
-                        <div class="phone-speaker-notch" aria-hidden="true"></div>
-                        <div class="phone-screen-wrap">
-                          <img src="/assets/previews/adhira-sih.png" alt="Adhira SIH mobile application splash screen for the Ministry of Tribal Affairs scholarship platform" loading="lazy" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="archive-preview-caption">
-                    <span>MINISTRY OF TRIBAL AFFAIRS · SIH 2026</span>
-                    <span>AUTHENTIC MOBILE CAPTURE</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 04: Hackathon Project — Adhira Travel -->
-          <div class="archive-project-card reveal">
-            <div class="archive-card-split">
-              <div class="archive-card-left">
-                <div class="archive-card-head">
-                  <span class="archive-card-num">04 / HACKATHON PROJECT · SERPAPI HACKATHON</span>
-                  <h3 class="archive-card-title">Adhira — Travel Companion</h3>
-                  <p class="archive-card-summary">
-                    A travel companion that brings flights, stays, places, and destination discovery into one planning experience.
-                  </p>
-                </div>
-                <div class="archive-card-details">
-                  <p class="project-card-detail"><strong>OBJECTIVE:</strong> Help travelers move from destination research to a more focused, useful trip-discovery workflow.</p>
-                  <p class="project-card-detail"><strong>IMPLEMENTATION:</strong> The project connects travel search and discovery capabilities around flights, stays, places, and destination imagery.</p>
-                  <p class="project-card-detail"><strong>DIRECTION:</strong> Search-led discovery keeps the experience practical: useful travel options and destination context stay close to the planning decision.</p>
-                  <p class="project-card-detail"><strong>RESULT:</strong> No public repository or deployment is displayed for this private project.</p>
-                  <p class="project-card-stack"><strong>STACK:</strong> SerpApi · travel discovery</p>
-                </div>
-                <div class="archive-card-actions">
-                  <button class="btn-brutalist btn-brutalist--lime" type="button" data-open-project="adhiraTravel">Open brief</button>
-                </div>
-              </div>
-              <div class="archive-card-right">
-                <div class="archive-card-preview" data-open-project="adhiraTravel" role="button" tabindex="0" aria-label="Open Adhira Travel brief and view dashboard">
-                  <div class="dashboard-window-frame">
-                    <div class="dashboard-window-bar">
-                      <div class="dashboard-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                      <span class="dashboard-window-title">ADHIRA TRAVEL // DESTINATION DISCOVERY</span>
-                    </div>
-                    <div class="dashboard-window-screen">
-                      <img src="/assets/previews/adhira-travel.png" alt="Adhira travel companion interface showing destination discovery and journey planning" loading="lazy" />
-                    </div>
-                  </div>
-                  <div class="archive-preview-caption">
-                    <span>FLIGHTS · STAYS · PLACES WORKSPACE</span>
-                    <span>AUTHENTIC CAPTURE</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 05: Hackathon Project — Aethera Travel Platform -->
-          <div class="archive-project-card reveal">
-            <div class="archive-card-split">
-              <div class="archive-card-left">
-                <div class="archive-card-head">
-                  <span class="archive-card-num">05 / HACKATHON PROJECT · ODOO HACKATHON</span>
-                  <h3 class="archive-card-title">Aethera — Travel Platform</h3>
-                  <p class="archive-card-summary">
-                    A travel platform that brings destination discovery, itinerary planning, and in-destination journey context into one workspace.
-                  </p>
-                </div>
-                <div class="archive-card-details">
-                  <p class="project-card-detail"><strong>OBJECTIVE:</strong> Bring travel planning and live journey support together without losing the calm, editorial feel of the experience.</p>
-                  <p class="project-card-detail"><strong>IMPLEMENTATION:</strong> The public project evidence documents the React, TypeScript, and Vite application architecture and its travel-workspace direction.</p>
-                  <p class="project-card-detail"><strong>DIRECTION:</strong> A planning and live-mode split, destination context, local persistence, and a staged planner flow keep the product focused on the journey.</p>
-                  <p class="project-card-detail"><strong>RESULT:</strong> Public repository available; no verified public deployment is claimed here.</p>
-                  <p class="project-card-stack"><strong>STACK:</strong> React 18 · TypeScript · Vite · Tailwind CSS</p>
-                </div>
-                <div class="archive-card-actions">
-                  <a class="btn-brutalist btn-brutalist--outline" href="https://github.com/Erva-S/odoo-LDCE" target="_blank" rel="noreferrer">View Repository</a>
-                  <button class="btn-brutalist btn-brutalist--lime" type="button" data-open-project="aethera">Open brief</button>
-                </div>
-              </div>
-              <div class="archive-card-right">
-                <div class="archive-card-preview" data-open-project="aethera" role="button" tabindex="0" aria-label="Open Aethera brief and view dashboard">
-                  <div class="dashboard-window-frame">
-                    <div class="dashboard-window-bar">
-                      <div class="dashboard-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                      <span class="dashboard-window-title">AETHERA // JOURNEY WORKSPACE</span>
-                    </div>
-                    <div class="dashboard-window-screen">
-                      <img src="/assets/previews/aethera-supplied.png" alt="Aethera travel platform dashboard showing the current journey workspace" loading="lazy" />
-                    </div>
-                  </div>
-                  <div class="archive-preview-caption">
-                    <span>ODOO HACKATHON TRAVEL WORKSPACE</span>
-                    <span>AUTHENTIC CAPTURE</span>
                   </div>
                 </div>
               </div>
@@ -394,15 +238,6 @@
             <div class="context-block">
               <p><span class="context-block-num">[03] CURIOSITY /</span> A beginner in cybersecurity. Exploring CTFs, OSINT, and how systems work. Not an expert — still asking questions.</p>
             </div>
-            <div class="context-block">
-              <p><span class="context-block-num">[04] BUILD INTERFACES /</span> Responsive frontend work with attention to hierarchy, state, and detail.</p>
-            </div>
-            <div class="context-block">
-              <p><span class="context-block-num">[05] CONNECT THE PIECES /</span> Applications, APIs, data, and technical experiments that go beyond the surface.</p>
-            </div>
-            <div class="context-block">
-              <p><span class="context-block-num">[06] KEEP INVESTIGATING /</span> Networking, CTFs, OSINT, and security concepts as developing interests.</p>
-            </div>
           </div>
         </div>
       </section>
@@ -415,48 +250,11 @@
           <p class="proof-lead-copy">A compact record of showing up — real interfaces, competitive sprints, collegiate milestones, and cybersecurity learning in progress.</p>
         </div>
 
-        <div class="proof-records-group">
-          <p class="proof-group-label reveal">COMPETITIVE SPRINT & HACKATHON RECORDS [03]</p>
-
-          <div class="proof-record-row reveal">
-            <span class="proof-record-label">001 / FINALIST</span>
-            <div class="proof-record-main">
-              <div class="proof-record-head">
-                <h3 class="proof-record-title">C-QUEST 2.0</h3>
-                <span class="proof-record-tag">CSPIT, CHARUSAT · Competitive Programming</span>
-              </div>
-              <p class="proof-record-desc">Finalist recognition in collegiate competitive programming and algorithmic problem-solving under timed contest conditions. Algorithmic problem-solving, data structure design, and speed under constraints.</p>
-            </div>
-          </div>
-
-          <div class="proof-record-row reveal">
-            <span class="proof-record-label">002 / TECHATHON PROJECT</span>
-            <div class="proof-record-main">
-              <div class="proof-record-head">
-                <h3 class="proof-record-title">Smart Web-Based Biometric Attendance Management System</h3>
-                <span class="proof-record-tag">Techathon Sprint · Hardware & Web Integration</span>
-              </div>
-              <p class="proof-record-desc">Hardware-integrated biometric attendance logging and automated verification web system developed under techathon sprint constraints. Full-stack dashboard with real-time biometric ingestion, student attendance verification records, and automated reporting.</p>
-            </div>
-          </div>
-
-          <div class="proof-record-row reveal">
-            <span class="proof-record-label">003 / PARTICIPATION</span>
-            <div class="proof-record-main">
-              <div class="proof-record-head">
-                <h3 class="proof-record-title">CogniganzeX / Capture the Flag</h3>
-                <span class="proof-record-tag">Cybersecurity CTF Competition · Security in Progress</span>
-              </div>
-              <p class="proof-record-desc">Practical hands-on CTF challenge participation exploring web application security, digital forensics, packet analysis, cryptography, and network inspection — exploring how systems operate and break from the inside out.</p>
-            </div>
-          </div>
-        </div>
-
         <div class="proof-records-group proof-records-group--milestones">
           <p class="proof-group-label reveal">ACADEMIC & SYSTEMS TRAJECTORY [03]</p>
 
           <div class="proof-record-row reveal">
-            <span class="proof-record-label">004 / NOW</span>
+            <span class="proof-record-label">001 / NOW</span>
             <div class="proof-record-main">
               <div class="proof-record-head">
                 <h3 class="proof-record-title">Second-year CSE student</h3>
@@ -467,7 +265,7 @@
           </div>
 
           <div class="proof-record-row reveal">
-            <span class="proof-record-label">005 / FOCUS</span>
+            <span class="proof-record-label">002 / FOCUS</span>
             <div class="proof-record-main">
               <div class="proof-record-head">
                 <h3 class="proof-record-title">Frontend + software engineering</h3>
@@ -478,7 +276,7 @@
           </div>
 
           <div class="proof-record-row reveal">
-            <span class="proof-record-label">006 / EXPLORE</span>
+            <span class="proof-record-label">003 / EXPLORE</span>
             <div class="proof-record-main">
               <div class="proof-record-head">
                 <h3 class="proof-record-title">Security learning in progress</h3>
@@ -614,12 +412,13 @@
           </form>
         </div>
 
-        <p class="connect-signoff-tag reveal">ERVA SAVALIYA / ALWAYS A WORK IN PROGRESS</p>
+
       </section>
     </main>
 
     <!-- Footer -->
     <footer class="site-shell">
+      <p class="connect-signoff-tag reveal">ERVA SAVALIYA / ALWAYS A WORK IN PROGRESS</p>
       <div class="site-footer">
         <span>© 2026 Erva Savaliya</span>
         <div class="footer-nav-links">
