@@ -105,16 +105,36 @@ export function mountMotion() {
     }
   }, { rootMargin: "0px 0px -4%" });
   document.querySelectorAll(".reveal, .availability-tagline").forEach(el => observer.observe(el));
-  // A long brief must scroll far enough to expose its last action before pinning.
+  const archive = document.querySelector(".projects-archive-list");
+  const cards = [...document.querySelectorAll(".archive-project-card")];
+  // Tab can land on a control underneath a later card. Reveal its original row
+  // without changing stacking order or moving an already visible control.
+  function revealFocusedCard({ target }) {
+    if (!target.matches(":focus-visible")) return;
+    const card = target.closest(".archive-project-card");
+    if (!card || getComputedStyle(card).position !== "sticky") return;
+    const rect = target.getBoundingClientRect();
+    if (card.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))) return;
+    const gap = parseFloat(getComputedStyle(archive).rowGap);
+    const row = cards.indexOf(card) * (card.getBoundingClientRect().height + gap);
+    const pin = parseFloat(getComputedStyle(card).top);
+    window.scrollBy({ top: archive.getBoundingClientRect().top + row - pin, behavior: "instant" });
+  }
+  // Tall cards scroll until the last action is visible, then pin.
   const sizes = new ResizeObserver(entries => {
     for (const { target } of entries) {
       target.style.setProperty("--card-height", target.offsetHeight + "px");
     }
   });
-  document.querySelectorAll(".archive-project-card").forEach(card => sizes.observe(card));
+  if (archive) {
+    archive.style.setProperty("--project-count", cards.length);
+    cards.forEach(card => sizes.observe(card));
+    archive.addEventListener("focusin", revealFocusedCard);
+  }
   const canvas = document.querySelector(".silk");
   const stop = canvas && silk(canvas, motion);
   return () => {
+    archive?.removeEventListener("focusin", revealFocusedCard);
     sizes.disconnect();
     stop?.();
     observer.disconnect();

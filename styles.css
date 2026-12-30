@@ -142,7 +142,7 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
 /* Work: reference's image-left / title-right composition, all copy retained. */
 .work-header-row { display: flex; flex-direction: column; align-items: start; gap: 14px; margin-bottom: 40px; font-size: 13px; letter-spacing: .1em; }
 .work-header-row > span:last-child { font-size: var(--display-size); letter-spacing: -.02em; font-weight: 700; line-height: 1; }
-.projects-archive-list { display: grid; gap: 32px; }
+.projects-archive-list { --pin: 120px; display: grid; gap: 32px; }
 .archive-project-card { padding: 24px; background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: 10px; }
 .archive-card-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: start; }
 .archive-card-left { display: contents; }
@@ -346,7 +346,7 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
 .ribbon-track i { font-style: normal; }
 .ribbon-track b { font-weight: inherit; margin-inline: .7em; }
 .ribbon-track span::before, .ribbon-track i::before { content: "\2727"; }
-.archive-project-card { align-self: start; box-shadow: 0 -10px 32px #27030855; }
+.archive-project-card { align-self: stretch; box-shadow: 0 -10px 32px #27030855; }
 @media (min-width: 810px) {
   .archive-card-head { container-type: inline-size; }
   .archive-card-split { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 12px 40px; min-height: 550px; }
@@ -357,8 +357,11 @@ html:not(.js) .nav-links { position: static; visibility: visible; opacity: 1; tr
   .archive-card-title { font-size: min(16cqw,72px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .projects-archive-list .archive-project-card { position: sticky; top: min(var(--pin,120px), calc(100svh - var(--card-height,100svh) - 12px)); }
-  .archive-project-card:has(:focus-visible) { z-index: 1; }
+  /* The final track lets the last card settle before About enters. */
+  .projects-archive-list {
+    grid-template-rows: repeat(var(--project-count), 1fr) clamp(160px, 32svh, 360px);
+  }
+  .projects-archive-list .archive-project-card { position: sticky; top: min(var(--pin), calc(100svh - var(--card-height, 100svh) - 12px)); }
 }
 @media (max-width: 1199px) {
   .hero-statement-col { padding-bottom: 0; }
